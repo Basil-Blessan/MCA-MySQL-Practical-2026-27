@@ -1,4 +1,4 @@
-change course code in the file day01_mysql_basics.sql/04_course_table.sql                                                                                                    with /*
+ /*                                                                                                with /*
 Purpose:
 Creates a Course table to store course information.
 
@@ -11,7 +11,7 @@ Constraints used:
 6.. FOREIGN KEY
 */
 
-USE college_db;
+use college_db;
 
 CREATE TABLE course
 (
@@ -23,7 +23,7 @@ CREATE TABLE course
     
     course_duration INT CHECK (course_duration > 0),
 
-    fees INT NOT CHECK (fees > 0),
+    fees INT CHECK (fees > 0),
 	
     department_status VARCHAR(20) DEFAULT 'Active',
 
@@ -32,6 +32,7 @@ CREATE TABLE course
     FOREIGN KEY (department_id)
     REFERENCES department(department_id)
 );
+drop table course;
 
 -- Display the table structure
 DESCRIBE course;
